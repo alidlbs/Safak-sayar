@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şafak Sayar</title>
+<style>
+:root{--n:#151a2e;--n2:#1f2642;--d:#f08a4b;--p:#f6e7cf;--s:#8f99ba;--ok:#9bd17a}
+:root[data-s=er]{--n:#1b2415;--n2:#2a3720;--d:#c9a64a;--p:#eee8cf;--s:#a3ad8b}
+:root[data-s=ys]{--n:#0e1a38;--n2:#18284f;--d:#e2b94d;--p:#f1ece0;--s:#8fa0c9}
+:root[data-s=ya]{--n:#2a1320;--n2:#3d1e2f;--d:#e8825c;--p:#f6e4dc;--s:#c196a8}
+:root[data-s=bd]{--n:#10252b;--n2:#1b3a43;--d:#5ec4c9;--p:#e3f3f2;--s:#86adb3}
+summary{cursor:pointer;font-size:17px}
+ul{padding-left:18px;line-height:1.5;font-size:15px;margin:8px 0 0}
+li{margin-bottom:6px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--n);color:var(--p);font-family:Georgia,"Times New Roman",serif}
+body{max-width:560px;margin:auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:4px 0 12px;font-weight:700}
+h2{font-size:18px;margin:16px 0 8px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;padding:11px 4px;border:1px solid var(--n2);background:var(--n2);color:var(--s);font:inherit;border-radius:6px}
+nav button.on{background:var(--d);color:var(--n);border-color:var(--d);font-weight:700}
+button{font:inherit;cursor:pointer}
+.b{background:var(--d);color:var(--n);border:0;border-radius:6px;padding:11px 16px;font-weight:700}
+.b2{background:transparent;color:var(--p);border:1px solid var(--s);border-radius:6px;padding:10px 14px}
+.box{background:var(--n2);border-radius:8px;padding:14px;margin-bottom:12px}
+.sec{display:none}.sec.on{display:block}
+.big{font-size:84px;line-height:1;font-weight:700;color:var(--d);text-align:center;margin:0}
+.lbl{text-align:center;color:var(--s);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--n);border-radius:6px;padding:10px;text-align:center}
+.st b{display:block;font-size:20px}.st span{color:var(--s);font-size:13px}
+.bar{height:12px;background:var(--n);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--d)}
+.rz{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rz span{padding:5px 10px;border-radius:14px;font-size:13px;background:var(--n);color:var(--s)}
+.rz span.k{background:var(--d);color:var(--n);font-weight:700}
+input,select{font:inherit;width:100%;padding:10px;border-radius:6px;border:1px solid var(--s);background:var(--n);color:var(--p);margin:4px 0 10px}
+label{color:var(--s);font-size:14px}
+.q{font-style:italic;color:var(--s);text-align:center;margin:10px 0 0}
+.gm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gm button{padding:14px 6px;border-radius:6px;border:1px solid var(--s);background:var(--n2);color:var(--p)}
+#g{margin-top:12px;text-align:center}
+canvas{background:var(--n2);border-radius:6px;max-width:100%;touch-action:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.cards button{aspect-ratio:1;font-size:28px;border-radius:6px;border:0;background:var(--n2);color:var(--p)}
+.cards button.o{background:var(--p)}.cards button.m{background:var(--ok)}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:10px auto}
+.xo button{aspect-ratio:1;font-size:36px;border:0;border-radius:6px;background:var(--n2);color:var(--d)}
+.pad{display:grid;grid-template-columns:repeat(3,60px);gap:6px;justify-content:center;margin-top:8px}
+.pad button{height:48px;border-radius:6px;border:0;background:var(--n2);color:var(--p);font-size:20px}
+#rf{height:180px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;user-select:none;margin:10px 0}
+#md{position:fixed;inset:0;background:rgba(10,12,24,.94);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+#md .box{max-width:480px;max-height:90vh;overflow:auto;margin:0}
+#md p,.dis p{font-size:15px;line-height:1.5;margin:8px 0}
+footer{text-align:center;margin-top:20px}
+footer button{background:none;border:0;color:var(--s);text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>Şafak Sayar</h1>
+<nav>
+<button data-t="a" class="on">Sayaç</button>
+<button data-t="i">Bilgi</button>
+<button data-t="o">Oyunlar</button>
+<button data-t="s">Ayarlar</button>
+</nav>
+
+<section id="a" class="sec on">
+<div id="cnt"></div>
+</section>
+
+<section id="i" class="sec"></section>
+
+<section id="o" class="sec">
+<div class="gm">
+<button data-g="yilan">Yılan</button>
+<button data-g="hafiza">Hafıza Kartları</button>
+<button data-g="tahmin">Sayı Tahmini</button>
+<button data-g="refleks">Refleks</button>
+<button data-g="xox">XOX</button>
+</div>
+<div id="g"></div>
+</section>
+
+<section id="s" class="sec">
+<div class="box">
+<label>Adın (isteğe bağlı)</label>
+<input id="nm" maxlength="30">
+<label>Statü</label>
+<select id="st"></select>
+<label>Dönem (sevk tarihi)</label>
+<select id="dn"></select>
+<label>Başlangıç (askere giriş) tarihi</label>
+<input id="ds" type="date">
+<label>Terhis tarihi (otomatik hesaplanır, değiştirebilirsin)</label>
+<input id="de" type="date">
+<button class="b" id="kay">Kaydet</button>
+<button class="b2" id="sil">Verileri sil</button>
+<p id="msg" style="color:var(--ok);min-height:20px"></p>
+<p style="color:var(--s);font-size:14px">Tüm veriler yalnızca bu cihazın tarayıcısında saklanır. İnternet gerekmez.</p>
+</div>
+</section>
+
+<footer><button id="sr">Sorumluluk reddi</button></footer>
+
+<div id="md">
+<div class="box dis">
+<h2 style="margin-top:0">Sorumluluk Reddi</h2>
+<p>Bu uygulama bağımsız, gayriresmî ve ücretsiz bir hobi projesidir. Herhangi bir resmî kurum, kuruluş, ticari marka veya başka bir uygulamayla bağlantısı, onayı ya da ortaklığı yoktur.</p>
+<p>Gösterilen kalan gün, saat ve yüzde değerleri, senin girdiğin tarihlere göre yaklaşık olarak hesaplanır. Resmî terhis tarihin yerine geçmez. Kesin tarih için bağlı olduğun birliğe veya ilgili resmî kuruma başvur.</p>
+<p>Yazılım "olduğu gibi" sunulur; doğruluk, kesintisiz çalışma veya belirli bir amaca uygunluk konusunda hiçbir garanti verilmez. Kullanımdan doğabilecek her türlü sonuçtan geliştirici sorumlu tutulamaz.</p>
+<p>Uygulama hiçbir kişisel veri toplamaz, göndermez veya paylaşmaz. Girdiğin bilgiler yalnızca cihazındaki tarayıcı deposunda kalır; tarayıcı verilerini silersen onlar da silinir.</p>
+<p>Devam ederek bunları okuduğunu ve kabul ettiğini onaylamış olursun.</p>
+<button class="b" id="kab" style="width:100%">Okudum, kabul ediyorum</button>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const D=864e5;
+const cs=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* Sekmeler */
+function tab(t){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.sec').forEach(s=>s.classList.toggle('on',s.id===t))}
+$$('nav button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);stop()});
+
+/* Sorumluluk reddi */
+function mdOpen(){$('#md').style.display='flex'}
+$('#sr').onclick=mdOpen;
+$('#kab').onclick=()=>{set('kabul',1);$('#md').style.display='none'};
+if(!get('kabul',0))mdOpen();
+
+/* Ayarlar */
+const c0=get('cfg',null);
+const T={er:['Er / Erbaş',6],ys:['Yedek Subay',12],ya:['Yedek Astsubay',12],bd:['Bedelli',0]};
+const DON=[['Kasım 2026 · 1. grup (YS/YA ve Er)','2026-11-05'],['Kasım 2026 · Er 2. grup','2026-12-03'],['Kasım 2026 · Er 3. grup','2027-01-07'],
+['Ağustos 2026 · 1. grup (YS/YA ve Er)','2026-08-06'],['Ağustos 2026 · Er 2. grup','2026-09-03'],['Ağustos 2026 · Er 3. grup','2026-10-01'],
+['Mayıs 2026 · 1. grup (YS/YA ve Er)','2026-04-22'],['Mayıs 2026 · Er 2. grup','2026-06-04'],['Mayıs 2026 · Er 3. grup','2026-07-02'],
+['Şubat 2026 · 1. grup (YS/YA ve Er)','2026-02-05'],['Şubat 2026 · Er 2. grup','2026-03-05'],['Şubat 2026 · Er 3. grup','2026-04-02']];
+$('#dn').innerHTML='<option value="">Dönem seç (veya tarihi elle gir)</option>'+DON.map(d=>'<option value="'+d[1]+'">'+d[0]+' — '+d[1].split('-').reverse().join('.')+'</option>').join('');
+$('#st').innerHTML=Object.keys(T).map(k=>'<option value="'+k+'">'+T[k][0]+'</option>').join('');
+const iso=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+function hesap(){
+  const s=$('#ds').value;if(!s)return;
+  const t=$('#st').value,x=new Date(s+'T00:00:00');
+  if(t=='bd')x.setDate(x.getDate()+28);
+  else{const g=x.getDate();x.setMonth(x.getMonth()+T[t][1]);if(x.getDate()!=g)x.setDate(0)}
+  $('#de').value=iso(x);
+}
+$('#dn').onchange=()=>{if($('#dn').value){$('#ds').value=$('#dn').value;hesap()}};
+$('#st').onchange=hesap;$('#ds').onchange=hesap;
+const INFO={
+er:["Süre: 6 ay.","Yedek subay veya yedek astsubay olarak ayrılmayan ya da seçilmeyen yükümlüler er/erbaş olarak hizmet eder.","Yedek subay/astsubay adayı olarak ayrılıp mazeretsiz bakaya kalanlar er statüsünde sevk edilir.","Sevkler yılda dört sınıflandırma döneminde (Şubat, Mayıs, Ağustos, Kasım) ve her dönemde birkaç grup halinde yapılır."],
+ys:["Süre: 12 ay.","4 yıl veya daha uzun süreli yükseköğretim mezunlarından, TSK ihtiyacı kadar kişi yedek subay adayı ayrılır. Ayırmada ihtiyaç ve yükümlünün isteği birlikte dikkate alınır.","Eğitimi tamamlayanlar asteğmen olarak atanır.","Yetiştirme (eğitim) süresini Milli Savunma Bakanlığı belirler."],
+ya:["Süre: 12 ay.","Yükseköğretim mezunlarından istekli olanlar arasından, TSK ihtiyacı kadar yedek astsubay seçilir. İhtiyaç fazlası er/erbaş olarak hizmet eder.","Yetiştirme (eğitim) süresini Milli Savunma Bakanlığı belirler."],
+bd:["Süre: 28 gün temel askerlik eğitimi. Yol ve izin günleriyle toplam yaklaşık 30-32 gün sürer.","Eğitimi tamamlayan, askerlik hizmetini yapmış sayılır.","Ücret, memur maaş katsayısına göre yılda iki kez güncellenir ve peşin ödenir; taksit yoktur. Güncel tutarı MSB veya e-Devlet üzerinden kontrol et.","Sınıflandırma sonucu ve sevk bilgisi e-Devlet ve askerlik şubesinden duyurulur."]};
+const GEN=["Türkiye Cumhuriyeti vatandaşı her erkek askerlik hizmeti yapmakla yükümlüdür (7179 sayılı Askeralma Kanunu, madde 4).","Bilgiler genel ve kısaltılmıştır; Aralık 2026 itibarıyla derlenmiştir. Mevzuat ve takvim değişebilir. Kesin bilgi için e-Devlet, MSB veya askerlik şubesine başvur.","Dönem listesindeki tarihler 2026 sevk takvimidir. Yeni dönem tarihlerini MSB duyurusundan öğrenip tarihi elle girebilirsin."];
+function bilgi(){
+  const c=get('cfg',null),k=c?(c.t||'er'):'er',o=[k].concat(Object.keys(INFO).filter(x=>x!=k));
+  $('#i').innerHTML=o.map((x,i)=>'<details class="box"'+(i?'':' open')+'><summary><b>'+T[x][0]+'</b></summary><ul>'+INFO[x].map(m=>'<li>'+m+'</li>').join('')+'</ul></details>').join('')+
+   '<div class="box"><b>Genel</b><ul>'+GEN.map(m=>'<li>'+m+'</li>').join('')+'</ul></div>';
+}
+function tema(){const c=get('cfg',null);document.documentElement.dataset.s=c?(c.t||'er'):''}
+if(c0){$('#nm').value=c0.n||'';$('#st').value=c0.t||'er';$('#ds').value=c0.s;$('#de').value=c0.e}else tab('s');
+tema();bilgi();
+$('#kay').onclick=()=>{
+  const s=$('#ds').value,e=$('#de').value;
+  if(!s||!e){$('#msg').style.color='var(--d)';$('#msg').textContent='İki tarihi de seç.';return}
+  if(new Date(e)<=new Date(s)){$('#msg').style.color='var(--d)';$('#msg').textContent='Terhis tarihi başlangıçtan sonra olmalı.';return}
+  set('cfg',{n:$('#nm').value.trim(),s,e,t:$('#st').value});tema();bilgi();
+  $('#msg').style.color='var(--ok)';$('#msg').textContent='Kaydedildi.';tick();tab('a');
+};
+$('#sil').onclick=()=>{if(confirm('Tüm kayıtlı veriler silinsin mi?')){['cfg','kabul','rk','xo','hf','yl'].forEach(rm);location.reload()}};
+
+/* Sayaç */
+const SOZ=['Her gün biraz daha yakın.','Sabır, şafağın habercisidir.','Bir gün daha eksildi.','Zaman geçer; sen de geçersin.','Yol kısaldıkça adım hafifler.','Bugünü tamamla, yarın kendiliğinden gelir.','Sabahın ışığı en çok geceden sonra güzel.','Kalan günler, geçenlerden azdır.','Dik dur, saat işliyor.','Her akşam bir adım daha öteye.'];
+const ROZET=[[10,'%10'],[25,'%25'],[50,'Yarıladın'],[75,'%75'],[90,'%90'],[100,'Şafak!']];
+function yay(p){ /* güneş yayı */
+  const a=Math.PI*(1-p/100),x=150+120*Math.cos(a),y=140-120*Math.sin(a);
+  return '<svg viewBox="0 0 300 160" width="100%" role="img" aria-label="İlerleme yayı"><path d="M30 140A120 120 0 0 1 270 140" fill="none" style="stroke:var(--n)" stroke-width="6" stroke-linecap="round"/>'+
+  '<path d="M30 140A120 120 0 0 1 '+x.toFixed(1)+' '+y.toFixed(1)+'" fill="none" style="stroke:var(--d)" stroke-width="6" stroke-linecap="round"/>'+
+  '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="11" fill="#f6e7cf"/><line x1="10" y1="140" x2="290" y2="140" style="stroke:var(--n)" stroke-width="2"/></svg>';
+}
+function tick(){
+  const c=get('cfg',null),el=$('#cnt');
+  if(!c){el.innerHTML='<div class="box"><p>Başlamak için Ayarlar sekmesinde iki tarihi gir.</p></div>';return}
+  const s=new Date(c.s+'T00:00:00'),e=new Date(c.e+'T00:00:00'),n=new Date();
+  let ms=e-n,pct=Math.max(0,Math.min(100,(n-s)/(e-s)*100));
+  const tot=Math.round((e-s)/D),gec=Math.max(0,Math.min(tot,Math.floor((n-s)/D)));
+  const bit=ms<=0;
+  const kd=bit?0:Math.ceil(ms/D);
+  const g=bit?0:Math.floor(ms/D),h=bit?0:Math.floor(ms%D/36e5),m=bit?0:Math.floor(ms%36e5/6e4),sn=bit?0:Math.floor(ms%6e4/1e3);
+  const gun=Math.floor((n-new Date(n.getFullYear(),0,0))/D);
+  const kal=bit?0:ms;
+  let h1='<div class="box"><p class="lbl" style="margin:0 0 4px">'+(c.n?esc(c.n)+' · ':'')+T[c.t||'er'][0]+'</p>'+yay(pct)+
+   (bit?'<p class="big" style="font-size:44px">Terhis!</p><p class="lbl">Şafak sökmüş. Hayırlı olsun.</p>':
+   '<p class="big">'+kd+'</p><p class="lbl">gün kaldı</p>')+
+   '<div class="bar" style="margin-top:14px"><i style="width:'+pct.toFixed(2)+'%"></i></div><p class="lbl">%'+pct.toFixed(2)+' tamamlandı</p>'+
+   (bit?'':'<p class="lbl" style="font-size:20px;color:var(--p)">'+g+' gün '+pad(h)+':'+pad(m)+':'+pad(sn)+'</p>')+
+   '<div class="rz">'+ROZET.map(r=>'<span class="'+(pct>=r[0]?'k':'')+'">'+r[1]+'</span>').join('')+'</div>'+
+   '<p class="q">'+SOZ[gun%SOZ.length]+'</p></div>'+
+   '<div class="grid"><div class="st"><b>'+gec+'</b><span>geçen gün</span></div><div class="st"><b>'+tot+'</b><span>toplam gün</span></div>'+
+   '<div class="st"><b>'+(bit?0:Math.floor(kd/7))+' hf '+(bit?0:kd%7)+' g</b><span>kalan hafta</span></div><div class="st"><b>'+(bit?0:Math.floor(kal/36e5))+'</b><span>kalan saat</span></div></div>';
+  el.innerHTML=h1;
+}
+function esc(t){return t.replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+tick();setInterval(tick,1000);
+
+/* Oyunlar */
+let tm=null,kd=null;
+function stop(){clearInterval(tm);tm=null;if(kd){document.removeEventListener('keydown',kd);kd=null}}
+$$('.gm button').forEach(b=>b.onclick=()=>{stop();G[b.dataset.g]()});
+const G={};
+const rec=(k,v,low)=>{const o=get(k,null);if(o===null||(low?v<o:v>o)){set(k,v);return v}return o};
+
+/* 1 Yılan */
+G.yilan=()=>{
+  const g=$('#g');g.innerHTML='<canvas id="cv" width="300" height="300"></canvas><p id="sk"></p><div class="pad"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div><button class="b" id="bs" style="margin-top:10px">Yeniden başlat</button>';
+  const cv=$('#cv'),x=cv.getContext('2d'),N=15,Z=20;
+  let y,dir,nd,f,sc,ov;
+  const V={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+  function yem(){do{f=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)]}while(y.some(p=>p[0]==f[0]&&p[1]==f[1]))}
+  function bas(){y=[[7,7],[6,7],[5,7]];dir=nd='r';sc=0;ov=false;yem();clearInterval(tm);tm=setInterval(adim,130);yaz()}
+  function yaz(){$('#sk').textContent='Puan: '+sc+' · Rekor: '+get('yl',0)}
+  function adim(){
+    dir=nd;const h=[y[0][0]+V[dir][0],y[0][1]+V[dir][1]];
+    if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||y.some(p=>p[0]==h[0]&&p[1]==h[1])){ov=true;clearInterval(tm);set('yl',Math.max(sc,get('yl',0)));yaz();ciz();x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,0,300,300);x.fillStyle='#f6e7cf';x.font='24px Georgia';x.textAlign='center';x.fillText('Oyun bitti',150,155);return}
+    y.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;yem();yaz()}else y.pop();ciz();
+  }
+  function ciz(){x.fillStyle=cs('--n2');x.fillRect(0,0,300,300);x.fillStyle=cs('--d');x.fillRect(f[0]*Z+3,f[1]*Z+3,Z-6,Z-6);y.forEach((p,i)=>{x.fillStyle=i?'#f6e7cf':'#fff';x.fillRect(p[0]*Z+1,p[1]*Z+1,Z-2,Z-2)})}
+  function yon(d){const t={u:'d',d:'u',l:'r',r:'l'};if(t[d]!==dir)nd=d}
+  $$('.pad button').forEach(b=>b.onclick=()=>yon(b.dataset.d));
+  kd=e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(m){e.preventDefault();yon(m)}};document.addEventListener('keydown',kd);
+  let t0;cv.addEventListener('touchstart',e=>{t0=e.touches[0]},{passive:true});
+  cv.addEventListener('touchend',e=>{if(!t0)return;const a=e.changedTouches[0].clientX-t0.clientX,b=e.changedTouches[0].clientY-t0.clientY;if(Math.max(Math.abs(a),Math.abs(b))>20)yon(Math.abs(a)>Math.abs(b)?(a>0?'r':'l'):(b>0?'d':'u'))});
+  $('#bs').onclick=bas;bas();
+};
+
+/* 2 Hafıza */
+G.hafiza=()=>{
+  const em=['🌅','⭐','🌙','🔥','⚓','🎖️'],dk=[...em,...em].sort(()=>Math.random()-.5);
+  let a=null,kilit=false,ham=0,es=0;
+  $('#g').innerHTML='<p id="hs"></p><div class="cards"></div><button class="b" id="hb">Yeniden karıştır</button>';
+  const yaz=()=>$('#hs').textContent='Hamle: '+ham+' · En iyi: '+(get('hf',null)??'-');yaz();
+  const C=$('.cards');
+  dk.forEach((e,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Kart '+(i+1));b.onclick=()=>{
+    if(kilit||b.classList.contains('o')||b.classList.contains('m'))return;
+    b.classList.add('o');b.textContent=e;
+    if(!a){a=b;return}
+    ham++;
+    if(a.textContent===e){a.classList.replace('o','m');b.classList.replace('o','m');a=null;es++;if(es==6){rec('hf',ham,true)}}
+    else{kilit=true;const p=a;a=null;setTimeout(()=>{p.classList.remove('o');b.classList.remove('o');p.textContent=b.textContent='';kilit=false},700)}
+    yaz();if(es==6)$('#hs').textContent='Bitti! '+ham+' hamle · En iyi: '+get('hf','-');
+  };C.appendChild(b)});
+  $('#hb').onclick=G.hafiza;
+};
+
+/* 3 Sayı tahmini */
+G.tahmin=()=>{
+  const k=1+Math.floor(Math.random()*100);let d=0;
+  $('#g').innerHTML='<p>1 ile 100 arasında bir sayı tuttum.</p><input id="tn" type="number" inputmode="numeric" min="1" max="100"><button class="b" id="tt">Tahmin et</button><p id="tm" style="min-height:24px"></p><button class="b2" id="tb">Yeni oyun</button>';
+  const f=()=>{const v=parseInt($('#tn').value,10);if(!(v>=1&&v<=100)){$('#tm').textContent='1-100 arası bir sayı yaz.';return}
+    d++;$('#tm').textContent=v==k?'Doğru! '+d+' denemede buldun.':(v<k?'Daha büyük, ':'Daha küçük, ')+d+'. deneme.';$('#tn').value='';};
+  $('#tt').onclick=f;$('#tn').onkeydown=e=>{if(e.key=='Enter')f()};$('#tb').onclick=G.tahmin;
+};
+
+/* 4 Refleks */
+G.refleks=()=>{
+  $('#g').innerHTML='<div id="rf" role="button" tabindex="0" style="background:var(--n2)">Başlamak için dokun</div><p id="rs"></p>';
+  const r=$('#rf');let st=0,t0=0,to=null;
+  const yaz=(t)=>$('#rs').textContent=t;yaz('En iyi: '+(get('rk',null)!==null?get('rk')+' ms':'-'));
+  const f=()=>{
+    if(st==0){st=1;r.style.background='#8a3030';r.textContent='Yeşili bekle...';to=setTimeout(()=>{st=2;t0=performance.now();r.style.background='#3f8f45';r.textContent='ŞİMDİ dokun!'},1200+Math.random()*2800)}
+    else if(st==1){clearTimeout(to);st=0;r.style.background='var(--n2)';r.textContent='Erken bastın. Tekrar dokun.'}
+    else{const t=Math.round(performance.now()-t0);st=0;r.style.background='var(--n2)';r.textContent=t+' ms. Tekrar için dokun.';yaz('En iyi: '+rec('rk',t,true)+' ms')}
+  };
+  r.onpointerdown=f;r.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}};
+};
+
+/* 5 XOX */
+G.xox=()=>{
+  let t=Array(9).fill(''),bit=false;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const S=get('xo',{g:0,b:0,e:0});
+  $('#g').innerHTML='<p id="xs"></p><div class="xo"></div><p id="xm" style="min-height:24px"></p><button class="b" id="xb">Yeni oyun</button>';
+  const kz=b=>{for(const w of W)if(w.every(i=>t[i]==b))return b;return t.every(Boolean)?'e':''};
+  const yaz=()=>$('#xs').textContent='Sen: '+S.g+' · Bilgisayar: '+S.b+' · Berabere: '+S.e;
+  const bt=[];const X=$('.xo');
+  function son(){const r=kz('X')||kz('O');if(r){bit=true;if(r=='X'){S.g++;$('#xm').textContent='Kazandın!'}else if(r=='O'){S.b++;$('#xm').textContent='Bilgisayar kazandı.'}else{S.e++;$('#xm').textContent='Berabere.'}set('xo',S);yaz()}return bit}
+  function bul(m){for(const w of W){const v=w.map(i=>t[i]);if(v.filter(z=>z==m).length==2&&v.includes(''))return w[v.indexOf('')]}return -1}
+  function bilg(){let i=bul('O');if(i<0)i=bul('X');if(i<0&&!t[4])i=4;if(i<0){const o=t.map((v,j)=>v?-1:j).filter(j=>j>=0);i=o[Math.floor(Math.random()*o.length)]}
+    t[i]='O';bt[i].textContent='O';son()}
+  for(let i=0;i<9;i++){const b=document.createElement('button');b.setAttribute('aria-label','Kare '+(i+1));b.onclick=()=>{if(bit||t[i])return;t[i]='X';b.textContent='X';if(!son())bilg()};bt.push(b);X.appendChild(b)}
+  $('#xb').onclick=G.xox;yaz();
+};
+</script>
+</body>
+</html>
